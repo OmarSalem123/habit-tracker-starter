@@ -1,0 +1,263 @@
+.note {
+  color: var(--muted);
+}
+
+.today {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 4px 12px;
+  font-size: 14px;
+  color: var(--blue-700);
+  background: var(--blue-100);
+  border-radius: 999px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Progress ---------- */
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.progress-text span:last-child {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--blue-600);
+}
+
+.progress-track {
+  height: 14px;
+  background: var(--blue-100);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(15, 30, 61, 0.08);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue-400), var(--blue-700));
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.all-done {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  color: var(--blue-800);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+/* ---------- Add form ---------- */
+
+.add-form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--blue-900);
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: #f8fbff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+input[type="text"]::placeholder {
+  color: #9aa8c4;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+input.invalid,
+input.invalid:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, var(--blue-500), var(--blue-700));
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px -4px rgba(29, 78, 216, 0.5);
+  transition: transform 0.1s, box-shadow 0.15s, filter 0.15s;
+}
+
+button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.55);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--blue-200);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  background: var(--blue-100);
+  color: #8ea3c7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Habit list ---------- */
+
+.habit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: #f8fbff;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.habit:hover {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+
+.habit label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.habit input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--blue-600);
+  cursor: pointer;
+}
+
+.habit-name {
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.habit.done {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+
+.habit.done .habit-name {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--blue-400);
+}
+
+.delete {
+  background: none;
+  color: var(--danger);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.delete:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--danger-bg);
+  filter: none;
+  box-shadow: none;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  margin: 12px 0;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+  .page {
+    margin: 24px auto;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .add-row {
+    flex-direction: column;
+  }
+}
